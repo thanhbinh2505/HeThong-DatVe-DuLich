@@ -1,29 +1,61 @@
 name: CI Pipeline
-
 on:
   push:
     branches: [main, develop]
-
   pull_request:
     branches: [main, develop]
-
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  repository-check:
+  backend-test:
     runs-on: ubuntu-latest
-
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-password
+          MYSQL_ROOT_HOST: "%"
+          MYSQL_DATABASE: traveldb
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pci-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    env:
+      DB_NAME: traveldb
+      DB_USER: root
+      DB_PASSWORD: ci-password
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+    defaults:
+      run:
+        working-directory: backend
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: false
-
-      - name: Check repository
-        run: |
-          test -f README.md
-          test -f .gitignore
-          echo "Repository check passed"
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate --noinput
+      - run: python manage.py test travel
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/travelmobileapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/travelmobileapp/package-lock.json
+      - run: npm ci
+      - run: npx expo export --platform android --output-dir dist

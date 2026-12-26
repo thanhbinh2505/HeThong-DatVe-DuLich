@@ -1,20 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { PaperProvider } from 'react-native-paper';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Home from './screens/Home/Home';
+import Register from './screens/User/Register';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+const Stack = createNativeStackNavigator();
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const App = () => <SafeAreaProvider><PaperProvider>
+    <NavigationContainer>
+        <Stack.Navigator>
+            <Stack.Screen name="home" component={Home} options={{title: 'Đặt vé du lịch'}}/>
+            <Stack.Screen name="register" component={Register} options={{title: 'Đăng ký'}}/>
+        </Stack.Navigator>
+    </NavigationContainer>
+</PaperProvider></SafeAreaProvider>;
+
+export default App;

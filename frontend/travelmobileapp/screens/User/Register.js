@@ -3,8 +3,8 @@ import { Alert, ScrollView, Text } from 'react-native';
 import { Button } from 'react-native-paper';
 import Apis, {endpoints} from '../../configs/Apis';
 import {appendImage, getErrorMessage} from '../../configs/Helpers';
-import Styles from '../../styles/styles';
-import FormField from '../../components/formField';
+import Styles from '../../styles/Styles';
+import FormField from '../../components/FormField';
 import OptionList from '../../components/OptionList';
 import ImagePickerButton from '../../components/ImagePickerButton';
 

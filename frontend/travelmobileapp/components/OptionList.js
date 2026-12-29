@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { Chip } from 'react-native-paper';
-import Styles, {colors} from '../styles/styles';
+import Styles, {colors} from '../styles/Styles';
 
 const OptionList = ({items, value, onSelect}) => (
     <View style={[Styles.row, {marginBottom: 10}]}>

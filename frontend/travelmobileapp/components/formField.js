@@ -1,5 +1,5 @@
 import { TextInput } from 'react-native-paper';
-import Styles from '../styles/styles';
+import Styles from '../styles/Styles';
 
 const FormField = ({label, value, onChangeText, secureTextEntry, keyboardType, multiline, autoCapitalize = 'none'}) => (
     <TextInput mode="outlined" label={label} value={value || ''} onChangeText={onChangeText}

@@ -1,7 +1,7 @@
 import { Image, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import * as ImagePicker from 'expo-image-picker';
-import Styles from '../styles/styles';
+import Styles from '../styles/Styles/Styles';
 
 const ImagePickerButton = ({image, onSelect, onError, label = 'Chọn ảnh'}) => {
     const pickImage = async () => {

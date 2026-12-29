@@ -15,3 +15,6 @@ export const appendImage = (form, field, asset) => {
         type: asset.mimeType || 'image/jpeg',
     });
 };
+
+export const encodeForm = values => Object.keys(values)
+    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(values[key])).join('&');
